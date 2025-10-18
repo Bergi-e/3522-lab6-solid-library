@@ -1,5 +1,6 @@
 //
 // Created by jyim3 on 2022-10-19.
+// Refactored by Jayden Bergstrome on 2025-10-17.
 //
 
 #pragma once
@@ -35,11 +36,11 @@ public:
     void check_out(string call_number);
 
     /*
-    Return an book with the given call number from the library.
+    Return an item with the given call number from the library.
     :param call_number: a string
     :precondition call_number: a unique identifier
     */
-    void return_book(string call_number);
+    void returnItem(string call_number);
 
 
     /*
