@@ -1,0 +1,8 @@
+//
+// Created by jayde on 2025-10-17.
+//
+
+#ifndef LIBRARYITEMGENERATOR_HPP
+#define LIBRARYITEMGENERATOR_HPP
+
+#endif //LIBRARYITEMGENERATOR_HPP
