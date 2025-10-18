@@ -6,7 +6,6 @@
 #pragma once
 
 #include "libraryItem.hpp"
-#include <iostream>
 
 using namespace std;
 
@@ -21,39 +20,24 @@ private:
 
 public:
     /*
-    :param callNum: a string
+    :param call_num: a string
     :param title: a string
-    :param numCopies: an int
+    :param num_copies: an int
     :param author: a string
-    :precondition callNum: a unique identifier
-    :precondition numCopies: a positive integer
+    :precondition call_num: a unique identifier
+    :precondition num_copies: a positive integer
     */
-    Book(const string callNum,
-        const string title,
-        int numCopies,
-        const string author)
-            : LibraryItem(callNum, title, numCopies), author(author) {}
+    Book(string call_num, string title, int num_copies, string author);
 
     /*
     Returns the author of the book
     :return: a string
     */
-    string getAuthor() const{
-        return author;
-    }
+    string getAuthor() const;
 
     /*
-    Returns the type, being Book
-    :return: a string ("Book")
+    Implementation of the virtual print function for a Book.
     */
-    string getType() { return "Book"; }
-
-    /*
-     Includes the Author's name to toString
-     :return: a string
-     */
-    string toString() const override {
-        return string("Author: ") + author + string("\n");
-    }
+    void print(ostream &os) const override;
 
 };

@@ -22,44 +22,26 @@ public:
      :param releaseDate: a string
      :param regionCode: an int
      */
-    DVD(const string callNum,
-        const string title,
+    DVD(string callNum,
+        string title,
         int numCopies,
-        const string releaseDate,
-        int regionCode)
-            : LibraryItem(callNum, title, numCopies),
-            releaseDate(releaseDate),
-            regionCode(regionCode) {}
+        string releaseDate,
+        int regionCode);
 
 
     /*
     Returns the release date of the DVD
     :return: a string
     */
-    string getReleaseDate() const { return releaseDate; }
+    string getReleaseDate() const;
 
     /*
     Returns the region code of the DVD
     :return: an int
     */
-    int getRegionCode() const { return regionCode; }
+    int getRegionCode() const;
 
-    /*
-    Returns the type, being DVD
-    :return: a string ("DVD")
-    */
-    string getType() const override { return "DVD"; }
-
-    /*
-     Includes the Release Date and Region Code to toString
-     :return: a string
-     */
-    string toString() const override {
-        ostringstream ss;
-        ss << "Release Date: " << releaseDate << endl
-           << "Region Code: " << regionCode << endl;
-        return ss.str();
-    }
+    void print(ostream &os) const override;
 };
 
 #endif //DVD_HPP

@@ -24,52 +24,25 @@ public:
      :param issueNumber: an int
      :param publisher: a string
      */
-    Journal(const string callNum,
-            const string title,
+    Journal(string callNum,
+            string title,
             int numCopies,
-            const string author,
             int issueNumber,
-            const string publisher)
-            : LibraryItem(callNum, title, numCopies),
-                author(author),
-                issueNumber(issueNumber),
-                publisher(publisher) {}
-
-    /*
-    Returns the author of the Journal
-    :return: a string
-    */
-    string getAuthor() const { return author; }
+            string publisher);
 
     /*
     Returns the issue number of the Journal
     :return: an int
     */
-    int getIssueNumber() const { return issueNumber; }
+    int getIssueNumber() const;
 
     /*
     Returns the publisher of the Journal
     :return: a string
     */
-    string getPublisher() const { return publisher; }
+    string getPublisher() const;
 
-    /*
-    Returns the type, being Journal
-    :return: a string ("Journal")
-    */
-    string getType() const override { return "Journal"; }
-
-    /*
-     Includes the Author, Issue Num, and Publisher to toString
-     :return: a string
-     */
-    string toString() const override {
-        ostringstream ss;
-        ss << "Author: " << author << endl
-           << "Issue Number: " << issueNumber << endl
-           << "Publisher: " << publisher << endl;
-        return ss.str();
-    }
+    void print(ostream &os) const override;
 };
 
 #endif //JOURNAL_HPP

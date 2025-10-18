@@ -23,8 +23,7 @@ public:
      :precondition callNum: a unique identifier
      :precondition numCopies: a positive integer
      */
-    LibraryItem(string callNum, string title, int numCopies)
-      : callNum(callNum), title(title), numCopies(numCopies) {}
+    LibraryItem(string callNum, string title, int numCopies);
 
     // Virtual destructor for cleanup
     virtual ~LibraryItem() {}
@@ -33,47 +32,44 @@ public:
      Returns the title of the item
      :return: a string
      */
-    string getTitle() const { return title; }
+    string getTitle() const;
 
     /*
      Returns the call number of the item
      :return: a string
      */
-    string getCallNumber() const { return callNum; }
+    string getCallNumber() const;
 
     /*
-     Returns the # of copies that are available for an item.
+     Returns the # of copies that are available for an item
      :return: an int
      */
-    int getNumCopies() const { return numCopies; }
+    int getNumCopies() const;
 
     // Adds to the # of copies of an item
-    void incNumCopies() { ++numCopies; }
+    void incNumCopies();
 
     // Removes from the # of copies of an item
-    void decNumCopies() { --numCopies; }
+    void decNumCopies();
 
     /*
      Returns True if the item is available, False otherwise
      :return: a Boolean
      */
-    bool checkAvailable() const { return numCopies > 0; }
-
-    // Polymorphic Interface
-    virtual string getType() const = 0;
-    virtual string toString() const = 0;
+    bool checkAvailable() const;
 
     /*
-     Overloads the << operator for all LibraryItem-derived classes.
+    A pure virtual function to print item-specific details
+    Makes LibraryItem an abstract class
+    :param os: the ostream to write to
+    */
+    virtual void print(ostream &os) const = 0;
+
+    /*
+     Overloads the << operator for all LibraryItem-derived classes
      (Not a member function)
      */
-    friend ostream& operator<<(ostream &os, const LibraryItem& item) {
-        os << "---- " << item.getType() << ": " << item.getTitle() << " ----" << endl
-        << "callNum: " << item.getCallNumber() << endl
-        << "numCopies: " << item.getNumCopies() << endl
-        << item.toString();
-        return os;
-    }
+    friend ostream& operator<<(ostream &os, const LibraryItem& item);
 };
 
 
