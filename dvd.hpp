@@ -1,8 +1,10 @@
 #ifndef DVD_HPP
 #define DVD_HPP
+
+#pragma once
+
 #include <string>
 #include <sstream>
-
 #include "libraryItem.hpp"
 
 class DVD : public LibraryItem {

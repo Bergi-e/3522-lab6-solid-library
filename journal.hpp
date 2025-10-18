@@ -1,9 +1,10 @@
 #ifndef JOURNAL_HPP
 #define JOURNAL_HPP
 
+#pragma once
+
 #include <string>
 #include <sstream>
-
 #include "libraryItem.hpp"
 
 class Journal : public LibraryItem {
