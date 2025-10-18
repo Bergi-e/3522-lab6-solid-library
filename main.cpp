@@ -11,7 +11,7 @@
 Return a list of books with dummy data.
 :return: a vector of book pointers
 */
-vector<LibraryItem *> generate_test_items() {
+vector<LibraryItem *> generateTestItems() {
     vector<LibraryItem *> items;
     // Add Books
     items.push_back(new Book("100.200.300", "Harry Potter 1", 2, "J K Rowling"));
@@ -32,14 +32,8 @@ vector<LibraryItem *> generate_test_items() {
 
 //Creates a library with dummy data and prompts the user for input.
 int main() {
-    vector<LibraryItem *>items = generate_test_items();
-    Library my_epic_library(items);
-    my_epic_library.display_library_menu();
-
-    // The memory leak is no longer an issue.
-    // The Library object owns the Catalogue object.
-    // The Catalogue object's destructor is called when my_epic_library
-    // goes out of scope, and the Catalogue's destructor
-    // deletes all the LibraryItem pointers in its vector.
+    vector<LibraryItem *>items = generateTestItems();
+    Library myEPICLibrary(items);
+    myEPICLibrary.displayLibraryMenu();
     return 0;
 }

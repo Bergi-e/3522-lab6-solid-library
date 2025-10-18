@@ -33,21 +33,21 @@ public:
     :param call_number: a string
     :precondition call_number: a unique identifier
     */
-    void check_out(string call_number);
+    void checkout(string callNum);
 
     /*
     Return an item with the given call number from the library.
     :param call_number: a string
     :precondition call_number: a unique identifier
     */
-    void returnItem(string call_number);
+    void returnItem(string callNum);
 
 
     /*
     Display the library menu allowing the user to either access the
     list of books, check out, return, find, add, remove a book.
     */
-    void display_library_menu();
+    void displayLibraryMenu();
 
     /*
     Add a brand new item to the library with a unique call number.
