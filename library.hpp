@@ -6,7 +6,8 @@
 
 #include <vector>
 #include <sstream>
-#include "book.hpp"
+#include "libraryItem.hpp"
+#include "catalogue.hpp"
 
 using namespace std;
 /*
@@ -15,14 +16,16 @@ interface for users to check out, return and find books.
 */
 class Library {
 
-    vector<Book *> book_list;
+    Catalogue catalogue;
 
 public:
     /*
-    Intialize the library with a list of books.
-    :param book_list: a vector of book pointers
+    Initialize the library with a list of items,
+    which are passed to the Catalogue
+    :param items: a vector of LibraryItem pointers
     */
-    Library(vector<Book *> book_list) : book_list(book_list) {}
+        Library(vector<LibraryItem *> items);
+
 
     /*
     Check out a book with the given call number from the library.
@@ -46,52 +49,7 @@ public:
     void display_library_menu();
 
     /*
-    A private method that encapsulates the retrieval of an book with
-            the given call number from the library.
-    :param call_number: a string
-    :return: book pointer
+    Add a brand new item to the library with a unique call number.
     */
-    Book * retrieve_book_by_call_number(string call_number);
-
-    /*
-    Find books with the same title.
-    :param title: a string
-    :return: a vector of book pointers.
-    */
-    vector<Book *> find_books(string title);
-
-    /*
-    Add a brand new book to the library with a unique call number.
-    */
-    void add_book();
-
-    /*
-    Remove an existing book from the library
-            :param call_number: a string
-            :precondition call_number: a unique identifier
-    */
-    void remove_book(string call_number);
-
-    //Display all the books in the library.
-    void display_available_books();
-
-    /*
-    Decrement the book count for an book with the given call number
-            in the library.
-    :param call_number: a string
-    :precondition call_number: a unique identifier
-            :return: True if the book was found and count decremented, false
-    otherwise.
-    */
-    bool reduce_book_count(string call_number);
-
-    /*
-    Increment the book count for an book with the given call number
-            in the library.
-    :param call_number: a string
-    :precondition call_number: a unique identifier
-            :return: True if the book was found and count incremented, false
-    otherwise.
-    */
-    bool increment_book_count(string call_number);
+    void addNewItem();
 };
