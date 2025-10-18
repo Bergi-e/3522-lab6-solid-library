@@ -48,7 +48,10 @@ public:
     */
     std::string getType() { return "Book"; }
 
-    // Includes the Author's name to toString
+    /*
+     Includes the Author's name to toString
+     :return: a string
+     */
     std::string toString() const override {
         return std::string("Author: ") + author + std::string("\n");
     }
