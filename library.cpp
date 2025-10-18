@@ -13,7 +13,7 @@ void clean_cin() {
 void Library::check_out(string call_number) {
     Book *library_book = retrieve_book_by_call_number(call_number);
 
-    if (library_book->check_availability()) {
+    if (library_book->checkAvailable()) {
         bool status = reduce_book_count(call_number);
         if (status)
         {
@@ -126,7 +126,7 @@ Book * Library::retrieve_book_by_call_number(string call_number)
     Book* found_book = nullptr;
     for (Book * library_book : book_list)
     {
-        if (library_book->get_call_number() == call_number)
+        if (library_book->getCallNumber() == call_number)
         {
             found_book = library_book;
             break;
@@ -138,7 +138,7 @@ Book * Library::retrieve_book_by_call_number(string call_number)
 vector<Book *> Library::find_books(string title) {
     vector<Book *> title_list;
     for (Book * library_book : book_list) {
-        if(title == library_book->get_title()) {
+        if(title == library_book->getTitle()) {
             title_list.push_back(library_book);
         }
     }

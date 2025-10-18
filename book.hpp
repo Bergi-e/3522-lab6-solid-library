@@ -17,7 +17,7 @@ using namespace std;
 class Book : public LibraryItem {
 
 private:
-    std::string author;
+    string author;
 
 public:
     /*
@@ -28,10 +28,10 @@ public:
     :precondition callNum: a unique identifier
     :precondition numCopies: a positive integer
     */
-    Book(const std::string& callNum,
-        const std::string& title,
+    Book(const string callNum,
+        const string title,
         int numCopies,
-        const std::string& author)
+        const string author)
             : LibraryItem(callNum, title, numCopies), author(author) {}
 
     /*
@@ -46,14 +46,14 @@ public:
     Returns the type, being Book
     :return: a string ("Book")
     */
-    std::string getType() { return "Book"; }
+    string getType() { return "Book"; }
 
     /*
      Includes the Author's name to toString
      :return: a string
      */
-    std::string toString() const override {
-        return std::string("Author: ") + author + std::string("\n");
+    string toString() const override {
+        return string("Author: ") + author + string("\n");
     }
 
 };

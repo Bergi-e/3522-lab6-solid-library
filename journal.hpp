@@ -7,11 +7,13 @@
 #include <sstream>
 #include "libraryItem.hpp"
 
+using namespace std;
+
 class Journal : public LibraryItem {
 private:
-    std::string author;
+    string author;
     int issueNumber;
-    std::string publisher;
+    string publisher;
 
 public:
     /*
@@ -22,12 +24,12 @@ public:
      :param issueNumber: an int
      :param publisher: a string
      */
-    Journal(const std::string& callNum,
-            const std::string& title,
+    Journal(const string callNum,
+            const string title,
             int numCopies,
-            const std::string& author,
+            const string author,
             int issueNumber,
-            const std::string& publisher)
+            const string publisher)
             : LibraryItem(callNum, title, numCopies),
                 author(author),
                 issueNumber(issueNumber),
@@ -37,7 +39,7 @@ public:
     Returns the author of the Journal
     :return: a string
     */
-    std::string getAuthor() const { return author; }
+    string getAuthor() const { return author; }
 
     /*
     Returns the issue number of the Journal
@@ -49,23 +51,23 @@ public:
     Returns the publisher of the Journal
     :return: a string
     */
-    std::string getPublisher() const { return publisher; }
+    string getPublisher() const { return publisher; }
 
     /*
     Returns the type, being Journal
     :return: a string ("Journal")
     */
-    std::string getType() const override { return "Journal"; }
+    string getType() const override { return "Journal"; }
 
     /*
      Includes the Author, Issue Num, and Publisher to toString
      :return: a string
      */
-    std::string toString() const override {
-        std::ostringstream ss;
-        ss << "Author: " << author << std::endl
-           << "Issue Number: " << issueNumber << std::endl
-           << "Publisher: " << publisher << std::endl;
+    string toString() const override {
+        ostringstream ss;
+        ss << "Author: " << author << endl
+           << "Issue Number: " << issueNumber << endl
+           << "Publisher: " << publisher << endl;
         return ss.str();
     }
 };

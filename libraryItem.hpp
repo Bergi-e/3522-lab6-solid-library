@@ -6,11 +6,13 @@
 #include <iostream>
 #include <string>
 
+using namespace std;
+
 class LibraryItem {
 protected:
 
-    std::string callNum;
-    std::string title;
+    string callNum;
+    string title;
     int numCopies;
 
 public:
@@ -21,7 +23,7 @@ public:
      :precondition callNum: a unique identifier
      :precondition numCopies: a positive integer
      */
-    LibraryItem(const std::string& callNum, const std::string& title, int numCopies)
+    LibraryItem(string callNum, string title, int numCopies)
       : callNum(callNum), title(title), numCopies(numCopies) {}
 
     // Virtual destructor for cleanup
@@ -31,13 +33,13 @@ public:
      Returns the title of the item
      :return: a string
      */
-    std::string getTitle() const { return title; }
+    string getTitle() const { return title; }
 
     /*
      Returns the call number of the item
      :return: a string
      */
-    std::string getCallNumber() const { return callNum; }
+    string getCallNumber() const { return callNum; }
 
     /*
      Returns the # of copies that are available for an item.
@@ -58,17 +60,17 @@ public:
     bool checkAvailable() const { return numCopies > 0; }
 
     // Polymorphic Interface
-    virtual std::string getType() const = 0;
-    virtual std::string toString() const = 0;
+    virtual string getType() const = 0;
+    virtual string toString() const = 0;
 
     /*
      Overloads the << operator for all LibraryItem-derived classes.
      (Not a member function)
      */
-    friend std::ostream& operator<<(std::ostream &os, const LibraryItem& item) {
-        os << "---- " << item.getType() << ": " << item.getTitle() << " ----" << std::endl
-        << "callNum: " << item.getCallNumber() << std::endl
-        << "numCopies: " << item.getNumCopies() << std::endl
+    friend ostream& operator<<(ostream &os, const LibraryItem& item) {
+        os << "---- " << item.getType() << ": " << item.getTitle() << " ----" << endl
+        << "callNum: " << item.getCallNumber() << endl
+        << "numCopies: " << item.getNumCopies() << endl
         << item.toString();
         return os;
     }
