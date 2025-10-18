@@ -1,6 +1,8 @@
 #ifndef LIBRARY_ITEM_HPP
 #define LIBRARY_ITEM_HPP
 
+#pragma once
+
 #include <iostream>
 #include <string>
 
@@ -29,13 +31,13 @@ public:
      Returns the title of the item
      :return: a string
      */
-    string getTitle() const { return title; }
+    std::string getTitle() const { return title; }
 
     /*
      Returns the call number of the item
      :return: a string
      */
-    string getCallNumber() const { return callNum; }
+    std::string getCallNumber() const { return callNum; }
 
     /*
      Returns the # of copies that are available for an item.
@@ -63,8 +65,8 @@ public:
      Overloads the << operator for all LibraryItem-derived classes.
      (Not a member function)
      */
-    friend ostream& operator<<(ostream &os, const LibraryItem& item) {
-        os << "-- " << item.getType() << ": " << item.getTitle() < " --" << std::endl
+    friend std::ostream& operator<<(std::ostream &os, const LibraryItem& item) {
+        os << "---- " << item.getType() << ": " << item.getTitle() << " ----" << std::endl
         << "callNum: " << item.getCallNumber() << std::endl
         << "numCopies: " << item.getNumCopies() << std::endl
         << item.toString();
