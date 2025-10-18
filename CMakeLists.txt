@@ -11,4 +11,5 @@ add_executable(lab4template main.cpp book.hpp library.cpp library.hpp
         catalogue.cpp
         catalogue.hpp
         libraryItemGenerator.cpp
-        libraryItemGenerator.hpp)
+        libraryItemGenerator.hpp
+        utils.hpp)
